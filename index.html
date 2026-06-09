@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOXAMYS Esports | Rocket League</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+background:linear-gradient(180deg,#000,#050505,#080808);
+color:#fff;font-family:'Orbitron',sans-serif;overflow-x:hidden;
+}
+body::before{
+content:"";position:fixed;inset:0;pointer-events:none;
+background:
+radial-gradient(circle at 20% 20%,rgba(255,255,255,.08),transparent 25%),
+radial-gradient(circle at 80% 30%,rgba(255,255,255,.05),transparent 30%),
+radial-gradient(circle at 50% 90%,rgba(255,255,255,.04),transparent 40%);
+}
+nav{
+position:fixed;top:0;left:0;width:100%;
+display:flex;justify-content:space-between;align-items:center;
+padding:25px 8%;
+background:rgba(0,0,0,.6);
+backdrop-filter:blur(12px);
+border-bottom:1px solid rgba(255,255,255,.08);
+z-index:1000;
+}
+.logo{font-size:1.8rem;font-weight:900;letter-spacing:6px}
+.nav-links{display:flex;gap:30px}
+.nav-links a{color:#fff;text-decoration:none;transition:.3s}
+.nav-links a:hover{opacity:.6}
+.hero{
+min-height:100vh;
+display:flex;flex-direction:column;justify-content:center;align-items:center;
+text-align:center;padding:100px 20px;
+}
+.team-badge{
+padding:10px 18px;border-radius:999px;
+border:1px solid rgba(255,255,255,.1);
+background:rgba(255,255,255,.03);
+letter-spacing:4px;font-size:.8rem;margin-bottom:25px;
+}
+.hero h1{
+font-size:clamp(4rem,10vw,9rem);
+letter-spacing:10px;
+text-shadow:0 0 35px rgba(255,255,255,.25);
+}
+.tagline{margin-top:20px;color:#888;letter-spacing:8px}
+.hero p{max-width:700px;margin-top:25px;line-height:1.8;color:#bbb}
+.buttons{margin-top:40px;display:flex;gap:20px;flex-wrap:wrap}
+.btn{
+padding:16px 32px;
+border-radius:18px;
+border:1px solid rgba(255,255,255,.15);
+background:rgba(255,255,255,.03);
+color:#fff;
+font-family:'Orbitron',sans-serif;
+cursor:pointer;
+transition:.3s;
+}
+.btn:hover{
+transform:translateY(-5px);
+background:#fff;
+color:#000;
+box-shadow:0 0 30px rgba(255,255,255,.25);
+}
+section{padding:120px 8%}
+.section-title{font-size:3rem;margin-bottom:50px}
+.stats{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:25px;
+}
+.stat,.player-card,.partner-card{
+padding:40px;
+border-radius:24px;
+border:1px solid rgba(255,255,255,.08);
+background:rgba(255,255,255,.02);
+transition:.3s;
+}
+.stat:hover,.player-card:hover{
+transform:translateY(-8px);
+border-color:#fff;
+}
+.stat h3{font-size:3rem}
+.footer{text-align:center;padding:50px;color:#777}
+.modal{
+display:none;position:fixed;inset:0;
+background:rgba(0,0,0,.95);
+backdrop-filter:blur(12px);
+z-index:5000;
+}
+.modal-content{
+width:min(1200px,90%);
+margin:60px auto;
+padding:50px;
+border-radius:28px;
+background:#050505;
+border:1px solid rgba(255,255,255,.08);
+}
+.close{float:right;font-size:40px;cursor:pointer}
+.modal-title{font-size:3rem;margin-bottom:40px}
+.roster-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:25px;
+}
+.partner-link{
+display:inline-block;
+margin-top:20px;
+padding:14px 30px;
+border-radius:16px;
+border:1px solid #fff;
+color:#fff;text-decoration:none;
+}
+.partner-link:hover{background:#fff;color:#000}
+@media(max-width:768px){
+.nav-links{display:none}
+.hero h1{letter-spacing:4px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+<div class="logo">NOXAMYS</div>
+<div class="nav-links">
+<a href="#inicio">Inicio</a>
+<a href="#stats">Stats</a>
+<a href="#contacto">Contacto</a>
+</div>
+</nav>
+
+<section class="hero" id="inicio">
+<div class="team-badge">ROCKET LEAGUE ESPORTS</div>
+<h1>NOXAMYS</h1>
+<div class="tagline">FOCUS • ADAPT • DOMINATE</div>
+<p>Organización competitiva de Rocket League centrada en la mejora constante, la competición de alto nivel y el desarrollo de jugadores con mentalidad ganadora.</p>
+
+<div class="buttons">
+<button class="btn" onclick="openRoster()">VER ROSTER</button>
+<button class="btn" onclick="openPartners()">PARTNERS</button>
+<button class="btn" onclick="openFindUs()">ENCUÉNTRANOS</button>
+</div>
+</section>
+
+<section id="stats">
+<h2 class="section-title">ESTADÍSTICAS</h2>
+<div class="stats">
+<div class="stat"><h3>50+</h3><p>Torneos</p></div>
+<div class="stat"><h3>100+</h3><p>Victorias</p></div>
+<div class="stat"><h3>3</h3><p>Jugadores</p></div>
+</div>
+</section>
+
+
+<section class="partner-highlight">
+<div class="partner-card" style="max-width:800px;margin:auto;text-align:center;">
+<img src="instant-gaming-bn.png" alt="Instant Gaming" style="width:100%;max-width:280px;border-radius:20px;margin-bottom:25px;">
+<h3 style="font-size:.9rem;letter-spacing:4px;color:#888;">OFFICIAL PARTNER</h3>
+<h2 style="margin:15px 0;">INSTANT GAMING</h2>
+<p>Hasta un 80% de descuento en juegos gracias a nuestro partner oficial.</p>
+<a class="partner-link" href="https://www.instant-gaming.com/?igr=noxamys" target="_blank">VER OFERTAS</a>
+</div>
+</section>
+
+
+<section id="contacto">
+<h2 class="section-title">CONTACTO</h2>
+<p>Discord: erbomba_xerez</p>
+</section>
+
+<div id="rosterModal" class="modal">
+<div class="modal-content">
+<span class="close" onclick="closeRoster()">&times;</span>
+<h2 class="modal-title">MAIN ROSTER</h2>
+<div class="roster-grid">
+<div class="player-card"><h3>Jugador 1</h3><p>FIRST MAN</p></div>
+<div class="player-card"><h3>Jugador 2</h3><p>SECOND MAN</p></div>
+<div class="player-card"><h3>Jugador 3</h3><p>THIRD MAN</p></div>
+</div>
+</div>
+</div>
+
+<div id="partnersModal" class="modal">
+<div class="modal-content">
+<span class="close" onclick="closePartners()">&times;</span>
+<h2 class="modal-title">PARTNERS</h2>
+<div class="partner-card" style="text-align:center">
+<h3>INSTANT GAMING</h3>
+<p>Partner oficial de NOXAMYS.</p>
+<a class="partner-link" href="https://www.instant-gaming.com/?igr=noxamys" target="_blank">VISITAR PARTNER</a>
+</div>
+</div>
+</div>
+
+<div id="findUsModal" class="modal">
+<div class="modal-content">
+<span class="close" onclick="closeFindUs()">&times;</span>
+<h2 class="modal-title">ENCUÉNTRANOS</h2>
+<div class="roster-grid">
+<div class="partner-card">
+<h3>CURRY.GG</h3>
+<p>Nos puedes encontrar en Curry.gg.</p>
+<a class="partner-link" href="https://curry.gg" target="_blank">VISITAR</a>
+</div>
+<div class="partner-card">
+<h3>ROCKETLEAGUE.GANKSTER.GG</h3>
+<p>Perfil competitivo y LFP.</p>
+<a class="partner-link" href="https://rocketleague.gankster.gg/lfp" target="_blank">VISITAR</a>
+</div>
+</div>
+</div>
+</div>
+
+<div class="footer">© 2026 NOXAMYS Esports • Rocket League Division</div>
+
+<script>
+function openRoster(){document.getElementById('rosterModal').style.display='block';}
+function closeRoster(){document.getElementById('rosterModal').style.display='none';}
+function openPartners(){document.getElementById('partnersModal').style.display='block';}
+function closePartners(){document.getElementById('partnersModal').style.display='none';}
+function openFindUs(){document.getElementById('findUsModal').style.display='block';}
+function closeFindUs(){document.getElementById('findUsModal').style.display='none';}
+
+window.onclick=function(e){
+if(e.target===document.getElementById('rosterModal')) closeRoster();
+if(e.target===document.getElementById('partnersModal')) closePartners();
+if(e.target===document.getElementById('findUsModal')) closeFindUs();
+}
+</script>
+</body>
+</html>
